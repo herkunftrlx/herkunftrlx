@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🌸 Deniz Ilgaz (`herkunftrlx`) 🦀
+#  Deniz Ilgaz (`herkunftrlx`) 
 
 ### *AI Engineer & Systems Programmer*
 
