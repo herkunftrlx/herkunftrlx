@@ -40,6 +40,7 @@ Turkish-Russian • 20 y/o • She/Her • Windows 11 & Rustacean
 
 <div align="center">
 
-🌐 [Tailscale Node](https://casper.taile8fe2a.ts.net/) • 📸 [Instagram (@herkunftrlx)](https://www.instagram.com/herkunftrlx/?hl=tr)
+📸 [Instagram (@herkunftrlx)](https://www.instagram.com/herkunftrlx/?hl=tr)
+🎵 [Spotify (Deniz Ilgaz)](https://open.spotify.com/user/d3yyybwhxknjk61vco877wy46)
 
 </div>
