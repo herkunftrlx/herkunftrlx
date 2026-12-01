@@ -10,7 +10,6 @@ Turkish-Russian • 20 y/o • She/Her • Windows 11 & Rustacean
 ```
 
 [![Rust](https://img.shields.io/badge/Rust-black?style=for-the-badge&logo=rust&logoColor=white)](https://www.rust-lang.org/)
-[![Tailscale](https://img.shields.io/badge/Tailscale-black?style=for-the-badge&logo=tailscale&logoColor=white)](https://tailscale.com)
 [![PyTorch](https://img.shields.io/badge/PyTorch-black?style=for-the-badge&logo=pytorch&logoColor=EE4C2C)](https://pytorch.org/)
 [![Windows 11](https://img.shields.io/badge/Windows_11-black?style=for-the-badge&logo=windows11&logoColor=0078D4)](https://microsoft.com)
 
