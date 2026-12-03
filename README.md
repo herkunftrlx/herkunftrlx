@@ -43,7 +43,7 @@ Türk-Rus • 20 yaşımdayım  • Windows 11 26H2 26300.9974 build kullanıyor
  💙 [Habr](https://habr.com/ru/users/herkunftrlx/) 
  ❤️ [Telegram](https://t.me/herkunftrlx) 
  📸 [Instagram](https://www.instagram.com/herkunftrlx/?hl=tr)
- 🎵 [Spotify)](https://open.spotify.com/user/d3yyybwhxknjk61vco877wy46)
+ 🎵 [Spotify](https://open.spotify.com/user/d3yyybwhxknjk61vco877wy46)
  🖤 [Steam](https://steamcommunity.com/id/denizilgaz)
 
 </div>
