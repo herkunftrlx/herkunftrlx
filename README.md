@@ -6,7 +6,8 @@
 
 ```text
 Türk-Rus • 20 yaşımdayım  • Windows 11 26H2 26300.9974 build kullanıyorum & Rustacean olarak tanınıyorum
-"C++'ın bellek hataları yeterince eziyet etti. Devir değişiyor, modern davranman gerekir. Geleneklerini reddet. C++'ı terk et. Popüler olması iyi olduğu anlamına gelmiyor. Linux çekirdeğine bile kabul gördü."
+"C++'ın bellek hataları yeterince eziyet etti. Devir değişiyor, modern davranman gerekir. Geleneklerini reddet.
+"C++'ı terk et. Popüler olması iyi olduğu anlamına gelmiyor. Linux çekirdeğine bile kabul gördü."
 ```
 
 [![Rust](https://img.shields.io/badge/Rust-black?style=for-the-badge&logo=rust&logoColor=white)](https://www.rust-lang.org/)
