@@ -2,11 +2,11 @@
 
 #  Deniz Ilgaz (`herkunftrlx`) 
 
-### *AI Engineer & Systems Programmer*
+### *AI Mühendisi & Sistem Programcısı*
 
 ```text
-Turkish-Russian • 20 y/o • She/Her • Windows 11 & Rustacean
-"Rewriting the world in memory-safe Rust, one C++ segfault at a time."
+Türk-Rus • 20 yaşımdayım  • Windows 11 26H2 26300.9974 build kullanıyorum & Rustacean olarak tanınıyorum
+"C++'ın bellek hataları yeterince eziyet etti. Devir değişiyor, modern davranman gerekir. Geleneklerini reddet. C++'ı terk et. Popüler olması iyi olduğu anlamına gelmiyor. Linux çekirdeğine bile kabul gördü."
 ```
 
 [![Rust](https://img.shields.io/badge/Rust-black?style=for-the-badge&logo=rust&logoColor=white)](https://www.rust-lang.org/)
@@ -17,23 +17,22 @@ Turkish-Russian • 20 y/o • She/Her • Windows 11 & Rustacean
 
 </div>
 
-###  About Me
+###  Hakkımda
 
--  **Primary Language:** **Turkish** and **Rust** (*zero-cost abstractions, memory safety, compile-time rigor*).
--  **Focus Area:** Machine Learning / Deep Learning, Systems Telemetry, and High-Performance Tools.
--  **Current Mission:** Eliminating legacy C/C++ memory hazards with modern, idiomatic Rust.
--  **Network:** Running on a private mesh with **Tailscale** (`https://casper.taile8fe2a.ts.net/`).
+-  **Birincil dilim:** **Türkçe** ve **Rust**
+-  **Odaklandığım şeyler:** Makine Öğrenimi / Derin Öğrenme, Sistem Telemetrisi ve Yüksek Performans araçlar.
+-  **Hedefim:** C++ saçmalığını hayatımdan ve insanların hayatından uzak tutmak.
 
 ---
 
-###  Featured Repositories
+###  Bunlara bakabilirsin, özenle yaptım.
 
-| Repository | Description | Tech Stack |
+| Repository | Açıklaması | Mühendislik kısmı |
 | :--- | :--- | :--- |
-| [🌸 **snow-overlay**](https://github.com/herkunftrlx/snow-overlay) | *Aesthetic falling snow screen overlay add-on.* | `Rust` `Win32` |
-| [🦀 **rust-manager**](https://github.com/herkunftrlx/rust-manager) | *Interactive, blazing-fast Windows Task Manager & Process Monitor.* | `Rust` `Ratatui` `Crossterm` |
-| [🦀 **rs-input-overlay**](https://github.com/herkunftrlx/rs-input-overlay) | *Keyboard & Mouse Tracker for games. No Anti-Cheat problem (Tested).* | `Rust` `Win32` |
-| [🦀 **rs-music-overlay**](https://github.com/herkunftrlx/rs-music-overlay) | *Spotify tracker on the screen's top-right corner.* | `Rust` `Win32` |
+| [🌸 **snow-overlay**](https://github.com/herkunftrlx/snow-overlay) | *Ekranına kar yağıyor, kışın mükemmel bir özellik. Rust ile yazdığım için dehşet miktarda RAM ve CPU yemiyor.* | `Rust` `Win32` |
+| [🦀 **rust-manager**](https://github.com/herkunftrlx/rust-manager) | *Etkileşimli ve baya hızlı bir Görev Yöneticisi düşün* | `Rust` `Ratatui` `Crossterm` |
+| [🦀 **rs-input-overlay**](https://github.com/herkunftrlx/rs-input-overlay) | *Oyunlar için klavye mouse gösteriyor, herhangi bir hile koruması problemi yaşamazsın test ettim problemsiz çalışıyor.* | `Rust` `Win32` |
+| [🦀 **rs-music-overlay**](https://github.com/herkunftrlx/rs-music-overlay) | *Ekranın sağ üstünde Spotify, YouTube çalan ne medya varsa hepsini gösteriyor. Kazayla tıklamanı da engelledim eğer ekran paylaşımı yaparken kullanmak istersen rahatlıkla akar.* | `Rust` `Win32` |
 
 ---
 
