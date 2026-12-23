@@ -1,0 +1,56 @@
+name: Update Profile SVGs
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "profile-gen/**"
+      - ".github/workflows/update-profile.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build-profile:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Install Rust stable toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo dependencies
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: profile-gen
+
+      - name: Test and generate animated profile SVGs
+        working-directory: profile-gen
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cargo test --locked
+          cargo run --release --locked -- --output ../assets --username herkunftrlx
+
+      - name: Generate contribution snake SVGs
+        uses: Platane/snk@v3
+        with:
+          github_user_name: herkunftrlx
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          outputs: |
+            assets/snake-dark.svg?palette=github-dark&color_snake=#f97316&color_dots=#161b22,#431407,#9a3412,#ea580c,#fb923c
+            assets/snake-light.svg?palette=github-light&color_snake=#ea580c&color_dots=#ebedf0,#ffedd5,#fdba74,#f97316,#c2410c
+
+      - name: Commit updated assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(profile): refresh Rust-generated SVGs & contribution snake"
+            git push
+          fi

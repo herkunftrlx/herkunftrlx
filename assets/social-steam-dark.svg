@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="138" height="38" viewBox="0 0 138 38" role="img" aria-label="Steam">
+  <title>Steam</title>
+  <style>
+    .mono { font-family: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    @keyframes dotBreath { 0%, 100% { opacity: 0.95; } 50% { opacity: 0.45; } }
+    .sdot { animation: dotBreath 2.8s ease-in-out infinite; }
+  </style>
+  <rect x="0.5" y="0.5" width="137" height="37" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <rect x="1" y="8" width="2.5" height="22" rx="1.2" fill="#66C0F4"/>
+  <g transform="translate(15, 11)"><circle cx="8" cy="8" r="7.2" fill="#66C0F4" fill-opacity="0.16" stroke="#66C0F4" stroke-width="1.2"/><circle cx="10.2" cy="6.2" r="2.2" fill="none" stroke="#66C0F4" stroke-width="1.3"/><circle cx="5.2" cy="10.4" r="1.8" fill="none" stroke="#66C0F4" stroke-width="1.3"/><line x1="6.7" y1="9.2" x2="8.7" y2="7.5" stroke="#66C0F4" stroke-width="1.4"/></g>
+  <text x="38" y="23" class="mono" font-size="11.4" font-weight="600" fill="#f0f6fc">Steam</text>
+  <circle cx="126" cy="19" r="2.8" fill="#66C0F4" class="sdot"/>
+</svg>

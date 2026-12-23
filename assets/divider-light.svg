@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="16" viewBox="0 0 900 16" role="img" aria-label="Section divider">
+  <defs>
+    <linearGradient id="div-pulse" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ea580c" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#0284c7" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#ea580c" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="div-clip">
+      <rect x="0" y="0" width="900" height="16"/>
+    </clipPath>
+  </defs>
+  <style>
+    @keyframes pulseSweep {
+      0% { transform: translateX(-240px); }
+      100% { transform: translateX(920px); }
+    }
+    .sweep { animation: pulseSweep 4.8s ease-in-out infinite; }
+  </style>
+  <g clip-path="url(#div-clip)">
+    <line x1="0" y1="8" x2="900" y2="8" stroke="#d0d7de" stroke-width="1"/>
+    <rect x="0" y="6.8" width="220" height="2.4" rx="1.2" fill="url(#div-pulse)" class="sweep"/>
+  </g>
+</svg>
