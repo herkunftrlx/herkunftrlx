@@ -148,7 +148,7 @@
     <!-- Dynamic Istanbul Clock & Season Pill -->
     <rect x="698" y="9" width="180" height="22" rx="11" fill="#1c2330" stroke="#30363d" stroke-width="1"/>
     <g transform="translate(712, 20)"><g stroke="#38bdf8" stroke-width="1.2" stroke-linecap="round"><line x1="0" y1="-5" x2="0" y2="5"/><line x1="-5" y1="0" x2="5" y2="0"/><line x1="-3.5" y1="-3.5" x2="3.5" y2="3.5"/><line x1="-3.5" y1="3.5" x2="3.5" y2="-3.5"/></g></g>
-    <text x="726" y="24" class="mono" font-size="10.2" fill="#f0f6fc">01:23 IST • WINTER</text>
+    <text x="726" y="24" class="mono" font-size="10.2" fill="#f0f6fc">06:59 IST • WINTER</text>
 
     <!-- Left Main Column: Terminal + Hero Identity + Manifesto -->
     <text x="28" y="68" class="mono" font-size="11.5" fill="#94a3b8">
