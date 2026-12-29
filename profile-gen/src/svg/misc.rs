@@ -5,13 +5,39 @@ use crate::theme::ThemeMode;
 
 pub fn render_divider(theme: ThemeMode) -> String {
     let p = theme.palette();
+    let (pulse_stops, white_seg_stroke) = match theme {
+        ThemeMode::Dark => (
+            format!(
+                r##"<stop offset="0%" stop-color="{w}" stop-opacity="0"/>
+      <stop offset="25%" stop-color="{w}" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="{bb}" stop-opacity="1"/>
+      <stop offset="75%" stop-color="{r}" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="{r}" stop-opacity="0"/>"##,
+                w = p.flag_white,
+                bb = p.blue_bright,
+                r = p.flag_red,
+            ),
+            String::new(),
+        ),
+        ThemeMode::Light => (
+            format!(
+                r##"<stop offset="0%" stop-color="{b}" stop-opacity="0"/>
+      <stop offset="28%" stop-color="#6ba0ff" stop-opacity="0.85"/>
+      <stop offset="52%" stop-color="{b}" stop-opacity="1"/>
+      <stop offset="78%" stop-color="{r}" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="{r}" stop-opacity="0"/>"##,
+                b = p.flag_blue,
+                r = p.flag_red,
+            ),
+            format!(r#" stroke="{border}" stroke-width="0.6""#, border = p.border),
+        ),
+    };
+
     format!(
         r##"<svg xmlns="http://www.w3.org/2000/svg" width="900" height="16" viewBox="0 0 900 16" role="img" aria-label="Section divider">
   <defs>
     <linearGradient id="div-pulse" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="{rust}" stop-opacity="0"/>
-      <stop offset="50%" stop-color="{frost}" stop-opacity="1"/>
-      <stop offset="100%" stop-color="{rust}" stop-opacity="0"/>
+      {pulse_stops}
     </linearGradient>
     <clipPath id="div-clip">
       <rect x="0" y="0" width="900" height="16"/>
@@ -19,20 +45,24 @@ pub fn render_divider(theme: ThemeMode) -> String {
   </defs>
   <style>
     @keyframes pulseSweep {{
-      0% {{ transform: translateX(-240px); }}
+      0% {{ transform: translateX(-280px); }}
       100% {{ transform: translateX(920px); }}
     }}
     .sweep {{ animation: pulseSweep 4.8s ease-in-out infinite; }}
   </style>
   <g clip-path="url(#div-clip)">
     <line x1="0" y1="8" x2="900" y2="8" stroke="{border}" stroke-width="1"/>
-    <rect x="0" y="6.8" width="220" height="2.4" rx="1.2" fill="url(#div-pulse)" class="sweep"/>
+    <rect x="414" y="6.8" width="24" height="2.4" rx="1.2" fill="{flag_white}"{white_seg_stroke}/>
+    <rect x="438" y="6.8" width="24" height="2.4" rx="1.2" fill="{flag_blue}"/>
+    <rect x="462" y="6.8" width="24" height="2.4" rx="1.2" fill="{flag_red}"/>
+    <rect x="0" y="6.8" width="270" height="2.4" rx="1.2" fill="url(#div-pulse)" class="sweep"/>
   </g>
 </svg>
 "##,
         border = p.border,
-        rust = p.accent_rust,
-        frost = p.accent_frost,
+        flag_white = p.flag_white,
+        flag_blue = p.flag_blue,
+        flag_red = p.flag_red,
     )
 }
 
@@ -40,8 +70,8 @@ pub fn render_divider(theme: ThemeMode) -> String {
 pub fn render_snake_placeholder(theme: ThemeMode) -> String {
     let p = theme.palette();
     let levels: [&str; 5] = match theme {
-        ThemeMode::Dark => ["#161b22", "#431407", "#9a3412", "#ea580c", "#fb923c"],
-        ThemeMode::Light => ["#ebedf0", "#ffedd5", "#fdba74", "#f97316", "#c2410c"],
+        ThemeMode::Dark => ["#161b22", "#0a1d4d", "#0032a0", "#4d88ff", "#ffffff"],
+        ThemeMode::Light => ["#edf2fa", "#c5d8ff", "#5c92ff", "#0032a0", "#001e66"],
     };
 
     let mut cells = String::new();
@@ -88,18 +118,17 @@ pub fn render_snake_placeholder(theme: ThemeMode) -> String {
   <rect x="0.5" y="0.5" width="879" height="159" rx="12" fill="{surface}" stroke="{border}" stroke-width="1"/>
   {cells}
   <g class="snake-seg">
-    <rect x="41" y="75" width="13" height="13" rx="3" fill="{rust}" opacity="0.35"/>
-    <rect x="60" y="75" width="13" height="13" rx="3" fill="{rust}" opacity="0.55"/>
-    <rect x="79" y="75" width="13" height="13" rx="3" fill="{rust}" opacity="0.78"/>
-    <rect x="98" y="75" width="13" height="13" rx="3" fill="{rust_soft}"/>
+    <rect x="41" y="75" width="13" height="13" rx="3" fill="{flag_red}" opacity="0.35"/>
+    <rect x="60" y="75" width="13" height="13" rx="3" fill="{flag_red}" opacity="0.55"/>
+    <rect x="79" y="75" width="13" height="13" rx="3" fill="{flag_red}" opacity="0.80"/>
+    <rect x="98" y="75" width="13" height="13" rx="3" fill="{flag_red}" opacity="1.0"/>
   </g>
   <text x="836" y="152" class="mono" font-size="8.6" text-anchor="end" fill="{text_muted}">Platane/snk@v3 auto-sync via GitHub Actions</text>
 </svg>
 "##,
         surface = p.surface,
         border = p.border,
-        rust = p.accent_rust,
-        rust_soft = p.accent_rust_soft,
+        flag_red = p.flag_red,
         text_muted = p.text_muted,
         mono = FONT_MONO,
     )

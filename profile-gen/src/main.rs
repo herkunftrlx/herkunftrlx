@@ -215,4 +215,38 @@ mod tests {
             }
         }
     }
+
+    #[test]
+    fn tricolor_palette_present_and_legacy_orange_removed() {
+        let stats = ProfileStats::fallback("herkunftrlx");
+        let now = IstanbulTime::from_unix_secs(1_798_029_000);
+
+        for theme in ThemeMode::ALL {
+            let sfx = theme.suffix();
+            let mut items = vec![
+                (format!("hero-{sfx}"), render_hero(&stats, &now, theme)),
+                (format!("divider-{sfx}"), render_divider(theme)),
+            ];
+            for card in &PROJECTS {
+                items.push((
+                    format!("card-{}-{sfx}", card.slug),
+                    render_project_card(card, &stats, theme),
+                ));
+            }
+            for (name, svg) in items {
+                let lower = svg.to_ascii_lowercase();
+                assert!(lower.contains("#ffffff"), "{name} missing #ffffff");
+                assert!(lower.contains("#0032a0"), "{name} missing #0032a0");
+                assert!(lower.contains("#da291c"), "{name} missing #da291c");
+                assert!(
+                    !lower.contains("#f97316"),
+                    "{name} still contains legacy #f97316"
+                );
+                assert!(
+                    !lower.contains("#ea580c"),
+                    "{name} still contains legacy #ea580c"
+                );
+            }
+        }
+    }
 }
