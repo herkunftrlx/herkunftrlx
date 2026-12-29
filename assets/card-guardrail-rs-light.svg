@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="436" height="172" viewBox="0 0 436 172" role="img" aria-label="guardrail-rs — Yerel LLM&apos;ler için sıfır şişkinlikli güvenlik">
+  <title>guardrail-rs — Yerel LLM&apos;ler için sıfır şişkinlikli güvenlik</title>
+  <defs>
+    <linearGradient id="card-bg-guardrail-rs" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#eef3fb"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .mono { font-family: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Helvetica, Arial, sans-serif; }
+    @keyframes shieldScan { 0%, 100% { transform: translateY(10px); opacity: 0.2; } 50% { transform: translateY(36px); opacity: 0.95; } }
+            .sh-scan { animation: shieldScan 2.8s ease-in-out infinite; }
+  </style>
+
+  <rect x="0.5" y="0.5" width="435" height="171" rx="14" fill="url(#card-bg-guardrail-rs)" stroke="#cbd7ec" stroke-width="1"/>
+  <rect x="22" y="1" width="40" height="2.5" rx="1.2" fill="#ffffff" stroke="#cbd7ec" stroke-width="0.6"/>
+  <rect x="64" y="1" width="40" height="2.5" rx="1.2" fill="#0032a0"/>
+  <rect x="106" y="1" width="40" height="2.5" rx="1.2" fill="#da291c"/>
+
+  <!-- Header -->
+  <circle cx="29" cy="31" r="4.5" fill="#da291c"/>
+  <text x="41" y="36" class="mono" font-size="16" font-weight="700" fill="#0f172a">guardrail-rs</text>
+
+  <!-- Animated Mini-Widget -->
+  <g transform="translate(366, 20)">
+    <rect x="0" y="0" width="48" height="48" rx="11" fill="#edf2fa" stroke="#cbd7ec" stroke-width="1"/>
+    <defs>
+                  <clipPath id="shield-clip">
+                    <path d="M24 9 L36 14 V24 C36 31.5 30.8 36.8 24 39.5 C17.2 36.8 12 31.5 12 24 V14 Z"/>
+                  </clipPath>
+                </defs>
+                <path d="M24 9 L36 14 V24 C36 31.5 30.8 36.8 24 39.5 C17.2 36.8 12 31.5 12 24 V14 Z" fill="#0b1630" stroke="#0032a0" stroke-width="1.4"/>
+                <g clip-path="url(#shield-clip)">
+                  <rect x="11" y="0" width="26" height="2.4" rx="1.2" fill="#da291c" class="sh-scan"/>
+                </g>
+                <path d="M19 24.5 L22.5 28 L29.5 20" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Wrapped Description -->
+  <text x="22" y="67" class="sans" font-size="12.2" fill="#3b4c6b">Yerel LLM&apos;ler için sıfır şişkinlikli güvenlik</text>
+  <text x="22" y="86" class="sans" font-size="12.2" fill="#3b4c6b">duvarı, PII maskeleme ve prompt-injection tarayıcı.</text>
+
+  <!-- Stack Pills -->
+  <rect x="22" y="103" width="48" height="21" rx="10.5" fill="#edf2fa" stroke="#cbd7ec" stroke-width="1"/><text x="46" y="117" class="mono" font-size="9.6" text-anchor="middle" fill="#da291c">Rust</text><rect x="78" y="103" width="97" height="21" rx="10.5" fill="#edf2fa" stroke="#cbd7ec" stroke-width="1"/><text x="126" y="117" class="mono" font-size="9.6" text-anchor="middle" fill="#0032a0">AI Security</text><rect x="183" y="103" width="76" height="21" rx="10.5" fill="#edf2fa" stroke="#cbd7ec" stroke-width="1"/><text x="221" y="117" class="mono" font-size="9.6" text-anchor="middle" fill="#0032a0">HTTP/SSE</text>
+
+  <!-- Footer -->
+  <line x1="22" y1="138" x2="414" y2="138" stroke="#cbd7ec" stroke-width="0.8" opacity="0.7"/>
+  <path d="M27 148 L28.9 152.1 L33.4 152.5 L30 155.4 L31.1 159.8 L27 157.4 L22.9 159.8 L24 155.4 L20.6 152.5 L25.1 152.1 Z" fill="#0032a0"/>
+  <text x="39" y="158" class="mono" font-size="10.2" font-weight="700" fill="#0f172a">0</text>
+  <circle cx="72" cy="154.5" r="3.6" fill="#da291c"/>
+  <text x="81" y="158" class="mono" font-size="10.2" fill="#3b4c6b">Rust</text>
+  <text x="414" y="158" class="mono" font-size="10" text-anchor="end" fill="#617394">herkunftrlx/guardrail-rs ↗</text>
+</svg>

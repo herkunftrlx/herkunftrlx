@@ -15,40 +15,56 @@ pub struct ProjectCard {
 
 #[derive(Debug, Clone, Copy)]
 pub enum CardWidget {
-    Snow,
-    Bars,
-    Keys,
+    Shield,
+    Radar,
+    RgbKeys,
+    Lock,
     Equalizer,
+    Keys,
 }
 
-pub const PROJECTS: [ProjectCard; 4] = [
+pub const PROJECTS: [ProjectCard; 6] = [
     ProjectCard {
-        slug: "snow-overlay",
-        desc_line1: "Ekranına kar yağdıran, neredeyse sıfır RAM/CPU",
-        desc_line2: "tüketen şirin kış & yılbaşı masaüstü overlay'i.",
-        tags: &["Rust", "Win32"],
-        kind: CardWidget::Snow,
+        slug: "guardrail-rs",
+        desc_line1: "Yerel LLM'ler için sıfır şişkinlikli güvenlik",
+        desc_line2: "duvarı, PII maskeleme ve prompt-injection tarayıcı.",
+        tags: &["Rust", "AI Security", "HTTP/SSE"],
+        kind: CardWidget::Shield,
     },
     ProjectCard {
-        slug: "rust-manager",
-        desc_line1: "Etkileşimli, yıldırım hızında terminal Görev",
-        desc_line2: "Yöneticisi ve canlı sistem süreç monitörü.",
-        tags: &["Rust", "Ratatui", "Crossterm"],
-        kind: CardWidget::Bars,
+        slug: "rs-net-radar",
+        desc_line1: "Süreç bazlı canlı TCP/UDP soket radarı ve",
+        desc_line2: "Windows Kernel ETW ağ bant genişliği TUI aracı.",
+        tags: &["Rust", "ETW", "Ratatui"],
+        kind: CardWidget::Radar,
     },
     ProjectCard {
-        slug: "rs-input-overlay",
-        desc_line1: "Oyunlar için özelleştirilebilir, anti-cheat",
-        desc_line2: "dostu ve bansız klavye & mouse overlay'i.",
-        tags: &["Rust", "Win32"],
-        kind: CardWidget::Keys,
+        slug: "victus-rgb",
+        desc_line1: "HP OMEN şişkinliği olmadan Victus 16 klavye",
+        desc_line2: "RGB'sini doğrudan WMI BIOS'tan yöneten hafif araç.",
+        tags: &["Rust", "WMI BIOS", "Win32"],
+        kind: CardWidget::RgbKeys,
+    },
+    ProjectCard {
+        slug: "rs-clip-guard",
+        desc_line1: "Diske sıfır veri yazan, RAM-only pano koruyucu,",
+        desc_line2: "gizli anahtar tespiti ve otomatik sıfırlama.",
+        tags: &["Rust", "Zeroize", "Win32"],
+        kind: CardWidget::Lock,
     },
     ProjectCard {
         slug: "rs-music-overlay",
-        desc_line1: "Sağ üstte Spotify & YouTube medyasını gösteren,",
-        desc_line2: "kazayla tıklamayı engelleyen click-through HUD.",
-        tags: &["Rust", "Win32"],
+        desc_line1: "Sağ üstte anlık çalan medyayı gösteren, kazayla",
+        desc_line2: "tıklamayı engelleyen Direct2D + WASAPI HUD.",
+        tags: &["Rust", "Direct2D", "WASAPI"],
         kind: CardWidget::Equalizer,
+    },
+    ProjectCard {
+        slug: "rs-input-overlay",
+        desc_line1: "Harici kütüphanesiz (0 crate), anti-cheat dostu",
+        desc_line2: "ve bansız saf Win32 klavye & mouse overlay'i.",
+        tags: &["Rust", "Zero-Crate", "Win32"],
+        kind: CardWidget::Keys,
     },
 ];
 
@@ -154,43 +170,130 @@ pub fn render_project_card(card: &ProjectCard, stats: &ProfileStats, theme: Them
 fn build_mini_widget(kind: CardWidget, theme: ThemeMode) -> (String, String) {
     let p = theme.palette();
     match kind {
-        CardWidget::Snow => (
-            r#"@keyframes miniSnow { 0% { transform: translateY(-4px); opacity: 0; } 25%, 75% { opacity: 0.9; } 100% { transform: translateY(28px); opacity: 0; } }
-            .ms { animation: miniSnow var(--md, 3s) linear var(--ml, 0s) infinite; }"#
+        CardWidget::Shield => (
+            r#"@keyframes shieldScan { 0%, 100% { transform: translateY(10px); opacity: 0.2; } 50% { transform: translateY(36px); opacity: 0.95; } }
+            .sh-scan { animation: shieldScan 2.8s ease-in-out infinite; }"#
                 .to_string(),
             format!(
-                r##"<rect x="8" y="10" width="32" height="24" rx="4" fill="#0b1630" stroke="{blue_text}" stroke-width="1.2"/>
-                <line x1="18" y1="38" x2="30" y2="38" stroke="{flag_red}" stroke-width="1.8" stroke-linecap="round"/>
-                <circle cx="15" cy="14" r="1.8" fill="{flag_white}" class="ms" style="--md:2.6s;--ml:0s"/>
-                <circle cx="24" cy="12" r="2.1" fill="{flag_white}" class="ms" style="--md:3.1s;--ml:-1.2s"/>
-                <circle cx="33" cy="14" r="1.6" fill="{flag_white}" class="ms" style="--md:2.4s;--ml:-0.7s"/>
-                <circle cx="19" cy="12" r="1.3" fill="#93b8ff" class="ms" style="--md:3.4s;--ml:-2.0s"/>
-                <circle cx="29" cy="13" r="1.5" fill="#93b8ff" class="ms" style="--md:2.9s;--ml:-1.6s"/>"##,
+                r##"<defs>
+                  <clipPath id="shield-clip">
+                    <path d="M24 9 L36 14 V24 C36 31.5 30.8 36.8 24 39.5 C17.2 36.8 12 31.5 12 24 V14 Z"/>
+                  </clipPath>
+                </defs>
+                <path d="M24 9 L36 14 V24 C36 31.5 30.8 36.8 24 39.5 C17.2 36.8 12 31.5 12 24 V14 Z" fill="#0b1630" stroke="{blue_text}" stroke-width="1.4"/>
+                <g clip-path="url(#shield-clip)">
+                  <rect x="11" y="0" width="26" height="2.4" rx="1.2" fill="{flag_red}" class="sh-scan"/>
+                </g>
+                <path d="M19 24.5 L22.5 28 L29.5 20" fill="none" stroke="{flag_white}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>"##,
                 blue_text = p.blue_text,
+                flag_red = p.flag_red,
                 flag_white = p.flag_white,
+            ),
+        ),
+        CardWidget::Radar => (
+            r#"@keyframes radarSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+            @keyframes blipPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.28; } }
+            .radar-arm { transform-origin: 0px 0px; animation: radarSpin 4s linear infinite; }
+            .blip-r { animation: blipPulse 2s ease-in-out infinite; }
+            .blip-w { animation: blipPulse 2.6s ease-in-out -0.9s infinite; }"#
+                .to_string(),
+            format!(
+                r##"<defs>
+                  <clipPath id="radar-clip">
+                    <circle cx="24" cy="24" r="14.2"/>
+                  </clipPath>
+                </defs>
+                <circle cx="24" cy="24" r="15" fill="#0b1630" stroke="{blue_text}" stroke-width="1.3"/>
+                <circle cx="24" cy="24" r="8.5" fill="none" stroke="#4d88ff" stroke-width="0.7" stroke-dasharray="2 2" opacity="0.7"/>
+                <line x1="9" y1="24" x2="39" y2="24" stroke="#4d88ff" stroke-width="0.6" opacity="0.45"/>
+                <line x1="24" y1="9" x2="24" y2="39" stroke="#4d88ff" stroke-width="0.6" opacity="0.45"/>
+                <g clip-path="url(#radar-clip)">
+                  <g transform="translate(24,24)">
+                    <g class="radar-arm">
+                      <path d="M0 0 L0 -14.5 A14.5 14.5 0 0 1 11.5 -8.8 Z" fill="#3b78ff" opacity="0.34"/>
+                      <line x1="0" y1="0" x2="0" y2="-14.5" stroke="#6ba0ff" stroke-width="1.3" stroke-linecap="round"/>
+                    </g>
+                  </g>
+                </g>
+                <circle cx="29.5" cy="18.5" r="2.1" fill="{flag_red}" class="blip-r"/>
+                <circle cx="18" cy="29" r="1.7" fill="{flag_white}" class="blip-w"/>
+                <circle cx="24" cy="24" r="1.6" fill="{flag_white}"/>"##,
+                blue_text = p.blue_text,
+                flag_red = p.flag_red,
+                flag_white = p.flag_white,
+            ),
+        ),
+        CardWidget::RgbKeys => (
+            r#"@keyframes rgbPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+            .rk-a { animation: rgbPulse 2.4s ease-in-out infinite; }
+            .rk-b { animation: rgbPulse 2.4s ease-in-out -0.8s infinite; }
+            .rk-c { animation: rgbPulse 2.4s ease-in-out -1.6s infinite; }"#
+                .to_string(),
+            format!(
+                r##"<rect x="7" y="13" width="34" height="22" rx="4" fill="#0b1630" stroke="{border}" stroke-width="1.2"/>
+                <rect x="10" y="16" width="5.5" height="4" rx="1" fill="{flag_white}" class="rk-a"/>
+                <rect x="17.5" y="16" width="5.5" height="4" rx="1" fill="{flag_white}" class="rk-b"/>
+                <rect x="25" y="16" width="5.5" height="4" rx="1" fill="{flag_white}" class="rk-a"/>
+                <rect x="32.5" y="16" width="5.5" height="4" rx="1" fill="{flag_white}" class="rk-c"/>
+                <rect x="10" y="21.5" width="5.5" height="4" rx="1" fill="#3b78ff" class="rk-b"/>
+                <rect x="17.5" y="21.5" width="5.5" height="4" rx="1" fill="{flag_blue}" class="rk-c"/>
+                <rect x="25" y="21.5" width="5.5" height="4" rx="1" fill="#3b78ff" class="rk-b"/>
+                <rect x="32.5" y="21.5" width="5.5" height="4" rx="1" fill="{flag_blue}" class="rk-a"/>
+                <rect x="10" y="27" width="5.5" height="4" rx="1" fill="{flag_red}" class="rk-c"/>
+                <rect x="17.5" y="27" width="5.5" height="4" rx="1" fill="{flag_red}" class="rk-a"/>
+                <rect x="25" y="27" width="5.5" height="4" rx="1" fill="{flag_red}" class="rk-c"/>
+                <rect x="32.5" y="27" width="5.5" height="4" rx="1" fill="{flag_red}" class="rk-b"/>
+                <rect x="10" y="32.5" width="9.3" height="1.6" rx="0.8" fill="{flag_white}"/>
+                <rect x="19.3" y="32.5" width="9.4" height="1.6" fill="{flag_blue}"/>
+                <rect x="28.7" y="32.5" width="9.3" height="1.6" rx="0.8" fill="{flag_red}"/>"##,
+                border = p.border,
+                flag_white = p.flag_white,
+                flag_blue = p.flag_blue,
                 flag_red = p.flag_red,
             ),
         ),
-        CardWidget::Bars => {
-            let b1 = if theme == ThemeMode::Dark {
+        CardWidget::Lock => {
+            let shackle_stroke = if theme == ThemeMode::Dark {
                 p.flag_white
             } else {
-                "#7aa8ff"
+                p.flag_blue
             };
             (
-                r#"@keyframes miniBar { 0%, 100% { transform: scaleY(0.32); } 50% { transform: scaleY(1); } }
-                .mb { transform-box: fill-box; transform-origin: bottom center; animation: miniBar var(--md, 1.3s) ease-in-out var(--ml, 0s) infinite; }"#
+                r#"@keyframes zeroizeSweep { 0% { transform: scaleX(1); } 75% { transform: scaleX(0.18); } 100% { transform: scaleX(1); } }
+                @keyframes corePulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.42; } }
+                .lk-bar { transform-box: fill-box; transform-origin: left center; animation: zeroizeSweep 3.8s ease-in-out infinite; }
+                .lk-core { animation: corePulse 2.1s ease-in-out infinite; }"#
                     .to_string(),
                 format!(
-                    r##"<rect x="10" y="14" width="5" height="22" rx="2" fill="{b1}" class="mb" style="--md:1.2s;--ml:0s"/>
-                    <rect x="18" y="10" width="5" height="26" rx="2" fill="#3b78ff" class="mb" style="--md:1.5s;--ml:-0.3s"/>
-                    <rect x="26" y="16" width="5" height="20" rx="2" fill="{flag_blue}" class="mb" style="--md:1.1s;--ml:-0.6s"/>
-                    <rect x="34" y="12" width="5" height="24" rx="2" fill="{flag_red}" class="mb" style="--md:1.4s;--ml:-0.9s"/>"##,
+                    r##"<path d="M18 21 V16 A6 6 0 0 1 30 16 V21" fill="none" stroke="{shackle_stroke}" stroke-width="2.2" stroke-linecap="round"/>
+                    <rect x="14" y="20" width="20" height="15" rx="4" fill="{flag_blue}" stroke="#4d88ff" stroke-width="1"/>
+                    <circle cx="24" cy="27.2" r="2.6" fill="{flag_red}" class="lk-core"/>
+                    <rect x="12" y="39" width="24" height="2.4" rx="1.2" fill="{track_bg}"/>
+                    <rect x="12" y="39" width="24" height="2.4" rx="1.2" fill="{flag_red}" class="lk-bar"/>"##,
                     flag_blue = p.flag_blue,
                     flag_red = p.flag_red,
+                    track_bg = p.track_bg,
                 ),
             )
         }
+        CardWidget::Equalizer => (
+            r#"@keyframes miniEq { 0%, 100% { transform: scaleY(0.28); } 50% { transform: scaleY(0.95); } }
+            .me { transform-box: fill-box; transform-origin: bottom center; animation: miniEq var(--md, 1s) ease-in-out var(--ml, 0s) infinite; }"#
+                .to_string(),
+            format!(
+                r##"<rect x="5" y="9" width="38" height="30" rx="6" fill="{well_bg}" stroke="{border}" stroke-width="0.6"/>
+                <rect x="9" y="13" width="4.5" height="22" rx="2" fill="{flag_white}" class="me" style="--md:0.9s;--ml:0s"/>
+                <rect x="16" y="13" width="4.5" height="22" rx="2" fill="#4d88ff" class="me" style="--md:1.2s;--ml:-0.3s"/>
+                <rect x="23" y="13" width="4.5" height="22" rx="2" fill="{flag_blue}" class="me" style="--md:0.85s;--ml:-0.5s"/>
+                <rect x="30" y="13" width="4.5" height="22" rx="2" fill="#4d88ff" class="me" style="--md:1.1s;--ml:-0.2s"/>
+                <rect x="37" y="13" width="4.5" height="22" rx="2" fill="{flag_red}" class="me" style="--md:1.0s;--ml:-0.7s"/>"##,
+                well_bg = p.well_bg,
+                border = p.border,
+                flag_white = p.flag_white,
+                flag_blue = p.flag_blue,
+                flag_red = p.flag_red,
+            ),
+        ),
         CardWidget::Keys => {
             let (w_fill, w_stroke) = if theme == ThemeMode::Dark {
                 (p.flag_white, "#4d88ff")
@@ -220,23 +323,5 @@ fn build_mini_widget(kind: CardWidget, theme: ThemeMode) -> (String, String) {
                 ),
             )
         }
-        CardWidget::Equalizer => (
-            r#"@keyframes miniEq { 0%, 100% { transform: scaleY(0.28); } 50% { transform: scaleY(0.95); } }
-            .me { transform-box: fill-box; transform-origin: bottom center; animation: miniEq var(--md, 1s) ease-in-out var(--ml, 0s) infinite; }"#
-                .to_string(),
-            format!(
-                r##"<rect x="5" y="9" width="38" height="30" rx="6" fill="{well_bg}" stroke="{border}" stroke-width="0.6"/>
-                <rect x="9" y="13" width="4.5" height="22" rx="2" fill="{flag_white}" class="me" style="--md:0.9s;--ml:0s"/>
-                <rect x="16" y="13" width="4.5" height="22" rx="2" fill="#4d88ff" class="me" style="--md:1.2s;--ml:-0.3s"/>
-                <rect x="23" y="13" width="4.5" height="22" rx="2" fill="{flag_blue}" class="me" style="--md:0.85s;--ml:-0.5s"/>
-                <rect x="30" y="13" width="4.5" height="22" rx="2" fill="#4d88ff" class="me" style="--md:1.1s;--ml:-0.2s"/>
-                <rect x="37" y="13" width="4.5" height="22" rx="2" fill="{flag_red}" class="me" style="--md:1.0s;--ml:-0.7s"/>"##,
-                well_bg = p.well_bg,
-                border = p.border,
-                flag_white = p.flag_white,
-                flag_blue = p.flag_blue,
-                flag_red = p.flag_red,
-            ),
-        ),
     }
 }

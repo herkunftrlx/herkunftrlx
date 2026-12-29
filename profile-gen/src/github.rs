@@ -3,11 +3,13 @@ use std::collections::BTreeMap;
 use std::io::Write;
 use std::process::{Command, Stdio};
 
-pub const FEATURED_REPOS: [&str; 4] = [
-    "snow-overlay",
-    "rust-manager",
-    "rs-input-overlay",
+pub const FEATURED_REPOS: [&str; 6] = [
+    "guardrail-rs",
+    "rs-net-radar",
+    "victus-rgb",
+    "rs-clip-guard",
     "rs-music-overlay",
+    "rs-input-overlay",
 ];
 
 #[derive(Debug, Clone, Deserialize)]
@@ -166,9 +168,7 @@ pub fn build_stats(user: UserProfile, repos: &[RepoInfo], events: &[EventInfo]) 
     let mut lang_counts: BTreeMap<String, u32> = BTreeMap::new();
     for repo in repos {
         total_stars = total_stars.saturating_add(repo.stargazers_count);
-        if FEATURED_REPOS.contains(&repo.name.as_str()) {
-            repo_stars.insert(repo.name.clone(), repo.stargazers_count);
-        }
+        repo_stars.insert(repo.name.clone(), repo.stargazers_count);
         if !repo.fork
             && let Some(lang) = repo.language.as_deref().filter(|s| !s.is_empty())
         {

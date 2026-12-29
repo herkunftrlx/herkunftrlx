@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="436" height="172" viewBox="0 0 436 172" role="img" aria-label="victus-rgb — HP OMEN şişkinliği olmadan Victus 16 klavye">
+  <title>victus-rgb — HP OMEN şişkinliği olmadan Victus 16 klavye</title>
+  <defs>
+    <linearGradient id="card-bg-victus-rgb" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#131a29"/>
+      <stop offset="100%" stop-color="#11192e"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .mono { font-family: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Helvetica, Arial, sans-serif; }
+    @keyframes rgbPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+            .rk-a { animation: rgbPulse 2.4s ease-in-out infinite; }
+            .rk-b { animation: rgbPulse 2.4s ease-in-out -0.8s infinite; }
+            .rk-c { animation: rgbPulse 2.4s ease-in-out -1.6s infinite; }
+  </style>
+
+  <rect x="0.5" y="0.5" width="435" height="171" rx="14" fill="url(#card-bg-victus-rgb)" stroke="#27344f" stroke-width="1"/>
+  <rect x="22" y="1" width="40" height="2.5" rx="1.2" fill="#ffffff"/>
+  <rect x="64" y="1" width="40" height="2.5" rx="1.2" fill="#0032a0"/>
+  <rect x="106" y="1" width="40" height="2.5" rx="1.2" fill="#da291c"/>
+
+  <!-- Header -->
+  <circle cx="29" cy="31" r="4.5" fill="#da291c"/>
+  <text x="41" y="36" class="mono" font-size="16" font-weight="700" fill="#ffffff">victus-rgb</text>
+
+  <!-- Animated Mini-Widget -->
+  <g transform="translate(366, 20)">
+    <rect x="0" y="0" width="48" height="48" rx="11" fill="#192338" stroke="#27344f" stroke-width="1"/>
+    <rect x="7" y="13" width="34" height="22" rx="4" fill="#0b1630" stroke="#27344f" stroke-width="1.2"/>
+                <rect x="10" y="16" width="5.5" height="4" rx="1" fill="#ffffff" class="rk-a"/>
+                <rect x="17.5" y="16" width="5.5" height="4" rx="1" fill="#ffffff" class="rk-b"/>
+                <rect x="25" y="16" width="5.5" height="4" rx="1" fill="#ffffff" class="rk-a"/>
+                <rect x="32.5" y="16" width="5.5" height="4" rx="1" fill="#ffffff" class="rk-c"/>
+                <rect x="10" y="21.5" width="5.5" height="4" rx="1" fill="#3b78ff" class="rk-b"/>
+                <rect x="17.5" y="21.5" width="5.5" height="4" rx="1" fill="#0032a0" class="rk-c"/>
+                <rect x="25" y="21.5" width="5.5" height="4" rx="1" fill="#3b78ff" class="rk-b"/>
+                <rect x="32.5" y="21.5" width="5.5" height="4" rx="1" fill="#0032a0" class="rk-a"/>
+                <rect x="10" y="27" width="5.5" height="4" rx="1" fill="#da291c" class="rk-c"/>
+                <rect x="17.5" y="27" width="5.5" height="4" rx="1" fill="#da291c" class="rk-a"/>
+                <rect x="25" y="27" width="5.5" height="4" rx="1" fill="#da291c" class="rk-c"/>
+                <rect x="32.5" y="27" width="5.5" height="4" rx="1" fill="#da291c" class="rk-b"/>
+                <rect x="10" y="32.5" width="9.3" height="1.6" rx="0.8" fill="#ffffff"/>
+                <rect x="19.3" y="32.5" width="9.4" height="1.6" fill="#0032a0"/>
+                <rect x="28.7" y="32.5" width="9.3" height="1.6" rx="0.8" fill="#da291c"/>
+  </g>
+
+  <!-- Wrapped Description -->
+  <text x="22" y="67" class="sans" font-size="12.2" fill="#cbd5e1">HP OMEN şişkinliği olmadan Victus 16 klavye</text>
+  <text x="22" y="86" class="sans" font-size="12.2" fill="#cbd5e1">RGB&apos;sini doğrudan WMI BIOS&apos;tan yöneten hafif araç.</text>
+
+  <!-- Stack Pills -->
+  <rect x="22" y="103" width="48" height="21" rx="10.5" fill="#192338" stroke="#27344f" stroke-width="1"/><text x="46" y="117" class="mono" font-size="9.6" text-anchor="middle" fill="#f25f55">Rust</text><rect x="78" y="103" width="76" height="21" rx="10.5" fill="#192338" stroke="#27344f" stroke-width="1"/><text x="116" y="117" class="mono" font-size="9.6" text-anchor="middle" fill="#6ba0ff">WMI BIOS</text><rect x="162" y="103" width="55" height="21" rx="10.5" fill="#192338" stroke="#27344f" stroke-width="1"/><text x="189" y="117" class="mono" font-size="9.6" text-anchor="middle" fill="#6ba0ff">Win32</text>
+
+  <!-- Footer -->
+  <line x1="22" y1="138" x2="414" y2="138" stroke="#27344f" stroke-width="0.8" opacity="0.7"/>
+  <path d="M27 148 L28.9 152.1 L33.4 152.5 L30 155.4 L31.1 159.8 L27 157.4 L22.9 159.8 L24 155.4 L20.6 152.5 L25.1 152.1 Z" fill="#6ba0ff"/>
+  <text x="39" y="158" class="mono" font-size="10.2" font-weight="700" fill="#ffffff">0</text>
+  <circle cx="72" cy="154.5" r="3.6" fill="#da291c"/>
+  <text x="81" y="158" class="mono" font-size="10.2" fill="#cbd5e1">Rust</text>
+  <text x="414" y="158" class="mono" font-size="10" text-anchor="end" fill="#7e90b0">herkunftrlx/victus-rgb ↗</text>
+</svg>

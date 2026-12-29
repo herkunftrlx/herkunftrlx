@@ -26,11 +26,28 @@
 
 <div align="center">
 
-<a href="https://github.com/herkunftrlx/snow-overlay"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-snow-overlay-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/card-snow-overlay-light.svg" /><img alt="snow-overlay" src="assets/card-snow-overlay-dark.svg" width="48.5%" /></picture></a>&nbsp;<a href="https://github.com/herkunftrlx/rust-manager"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-rust-manager-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/card-rust-manager-light.svg" /><img alt="rust-manager" src="assets/card-rust-manager-dark.svg" width="48.5%" /></picture></a>
+<a href="https://github.com/herkunftrlx/guardrail-rs"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-guardrail-rs-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/card-guardrail-rs-light.svg" /><img alt="guardrail-rs" src="assets/card-guardrail-rs-dark.svg" width="48.5%" /></picture></a>&nbsp;<a href="https://github.com/herkunftrlx/rs-net-radar"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-rs-net-radar-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/card-rs-net-radar-light.svg" /><img alt="rs-net-radar" src="assets/card-rs-net-radar-dark.svg" width="48.5%" /></picture></a>
 
-<a href="https://github.com/herkunftrlx/rs-input-overlay"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-rs-input-overlay-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/card-rs-input-overlay-light.svg" /><img alt="rs-input-overlay" src="assets/card-rs-input-overlay-dark.svg" width="48.5%" /></picture></a>&nbsp;<a href="https://github.com/herkunftrlx/rs-music-overlay"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-rs-music-overlay-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/card-rs-music-overlay-light.svg" /><img alt="rs-music-overlay" src="assets/card-rs-music-overlay-dark.svg" width="48.5%" /></picture></a>
+<a href="https://github.com/herkunftrlx/victus-rgb"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-victus-rgb-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/card-victus-rgb-light.svg" /><img alt="victus-rgb" src="assets/card-victus-rgb-dark.svg" width="48.5%" /></picture></a>&nbsp;<a href="https://github.com/herkunftrlx/rs-clip-guard"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-rs-clip-guard-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/card-rs-clip-guard-light.svg" /><img alt="rs-clip-guard" src="assets/card-rs-clip-guard-dark.svg" width="48.5%" /></picture></a>
+
+<a href="https://github.com/herkunftrlx/rs-music-overlay"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-rs-music-overlay-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/card-rs-music-overlay-light.svg" /><img alt="rs-music-overlay" src="assets/card-rs-music-overlay-dark.svg" width="48.5%" /></picture></a>&nbsp;<a href="https://github.com/herkunftrlx/rs-input-overlay"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-rs-input-overlay-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/card-rs-input-overlay-light.svg" /><img alt="rs-input-overlay" src="assets/card-rs-input-overlay-dark.svg" width="48.5%" /></picture></a>
 
 </div>
+
+<details>
+<summary><b>Diğer 5 Rust aracım</b> — <i>rs-audio-duck, rs-lexisnap, rs-hid-battery, rust-manager, snow-overlay</i></summary>
+
+<br />
+
+| Araç | Ne yapar? | Teknoloji |
+| :--- | :--- | :--- |
+| [rs-audio-duck](https://github.com/herkunftrlx/rs-audio-duck) | Uygulama bazlı WASAPI ses mikseri, akıllı auto-ducking ve `Ctrl+Alt+M` hızlı sessize alma | `Rust` `WASAPI` |
+| [rs-lexisnap](https://github.com/herkunftrlx/rs-lexisnap) | Çevrimdışı çok dilli ekran OCR (`TR/EN/RU/JA`) ve Anki uyumlu kelime defteri | `Rust` `WinRT OCR` |
+| [rs-hid-battery](https://github.com/herkunftrlx/rs-hid-battery) | Bluetooth (BLE GATT + klasik HFP/PnP) kulaklık ve çevre birimi pil HUD'ı | `Rust` `WinRT` `BLE` |
+| [rust-manager](https://github.com/herkunftrlx/rust-manager) | Etkileşimli, yıldırım hızında terminal Görev Yöneticisi ve canlı süreç monitörü | `Rust` `Ratatui` |
+| [snow-overlay](https://github.com/herkunftrlx/snow-overlay) | Neredeyse sıfır RAM/CPU tüketen 144 Hz şirin kış & yılbaşı masaüstü kar efekti | `Rust` `Win32` |
+
+</details>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg" />
