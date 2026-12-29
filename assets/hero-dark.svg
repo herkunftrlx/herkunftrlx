@@ -148,7 +148,7 @@
     <!-- Dynamic Istanbul Clock & Season Pill -->
     <rect x="698" y="9" width="180" height="22" rx="11" fill="#1c2330" stroke="#30363d" stroke-width="1"/>
     <g transform="translate(712, 20)"><g stroke="#38bdf8" stroke-width="1.2" stroke-linecap="round"><line x1="0" y1="-5" x2="0" y2="5"/><line x1="-5" y1="0" x2="5" y2="0"/><line x1="-3.5" y1="-3.5" x2="3.5" y2="3.5"/><line x1="-3.5" y1="3.5" x2="3.5" y2="-3.5"/></g></g>
-    <text x="726" y="24" class="mono" font-size="10.2" fill="#f0f6fc">17:19 IST • WINTER</text>
+    <text x="726" y="24" class="mono" font-size="10.2" fill="#f0f6fc">00:06 IST • WINTER</text>
 
     <!-- Left Main Column: Terminal + Hero Identity + Manifesto -->
     <text x="28" y="68" class="mono" font-size="11.5" fill="#94a3b8">
@@ -250,7 +250,7 @@
     <circle cx="28" cy="340" r="4.5" fill="#34d399" stroke="#064e3b" stroke-width="2" class="live-dot"/>
     <text x="41" y="344" class="mono" font-size="10.2" font-weight="600" fill="#f0f6fc">ONLINE • İSTANBUL</text>
     <text x="206" y="344" class="mono" font-size="10.2" fill="#94a3b8">OS: Win11 26H2 (26300.9974)</text>
-    <text x="458" y="344" class="mono" font-size="10.2" fill="#94a3b8">REPOS: 5  •  STARS: 0</text>
+    <text x="458" y="344" class="mono" font-size="10.2" fill="#94a3b8">REPOS: 12  •  STARS: 0</text>
     <rect x="744" y="329" width="134" height="22" rx="11" fill="#1c2330" stroke="#f97316" stroke-width="1"/>
     <text x="811" y="344" class="mono" font-size="9.6" font-weight="700" text-anchor="middle" fill="#fb923c">ZERO-COST • RIIR</text>
   </g>
