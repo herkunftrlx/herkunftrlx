@@ -14,6 +14,7 @@ pub const FEATURED_REPOS: [&str; 4] = [
 pub struct UserProfile {
     pub login: String,
     pub public_repos: u32,
+    #[allow(dead_code)]
     pub followers: u32,
 }
 
@@ -32,6 +33,7 @@ pub struct EventInfo {
     pub event_type: Option<String>,
 }
 
+#[allow(dead_code)]
 #[derive(Debug, Clone, PartialEq)]
 pub struct LanguageShare {
     pub name: String,
@@ -44,12 +46,16 @@ pub struct LanguageShare {
 pub struct ProfileStats {
     pub username: String,
     pub public_repos: u32,
+    #[allow(dead_code)]
     pub followers: u32,
     pub total_stars: u32,
     pub repo_stars: BTreeMap<String, u32>,
+    #[allow(dead_code)]
     pub languages: Vec<LanguageShare>,
     /// 12 normalized activity points in range 18..=92 for smooth sparkline plotting.
+    #[allow(dead_code)]
     pub sparkline: Vec<u32>,
+    #[allow(dead_code)]
     pub recent_events: usize,
     pub is_live: bool,
 }

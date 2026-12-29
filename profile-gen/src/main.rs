@@ -14,7 +14,6 @@ use svg::bento::{PROJECTS, render_project_card};
 use svg::hero::render_hero;
 use svg::misc::{render_divider, render_snake_placeholder};
 use svg::socials::{SOCIALS, render_social_pill};
-use svg::telemetry::render_telemetry;
 use theme::ThemeMode;
 use time_ist::IstanbulTime;
 
@@ -114,14 +113,6 @@ fn main() {
 
         write_file(
             &cfg.output_dir,
-            &format!("telemetry-{sfx}.svg"),
-            &render_telemetry(&stats, &now, theme),
-        )
-        .expect("write telemetry svg");
-        written += 1;
-
-        write_file(
-            &cfg.output_dir,
             &format!("divider-{sfx}.svg"),
             &render_divider(theme),
         )
@@ -207,10 +198,6 @@ mod tests {
         for theme in ThemeMode::ALL {
             let sfx = theme.suffix();
             assert_safe_svg(&format!("hero-{sfx}"), &render_hero(&stats, &now, theme));
-            assert_safe_svg(
-                &format!("telemetry-{sfx}"),
-                &render_telemetry(&stats, &now, theme),
-            );
             assert_safe_svg(&format!("divider-{sfx}"), &render_divider(theme));
             assert_safe_svg(&format!("snake-{sfx}"), &render_snake_placeholder(theme));
 

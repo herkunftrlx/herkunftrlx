@@ -22,22 +22,6 @@
   <img alt="" src="assets/divider-dark.svg" width="100%" />
 </picture>
 
-<div align="center">
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/telemetry-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="assets/telemetry-light.svg" />
-  <img alt="rust-manager tarzı canlı sistem ve GitHub telemetrisi" src="assets/telemetry-dark.svg" width="100%" />
-</picture>
-
-</div>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="assets/divider-light.svg" />
-  <img alt="" src="assets/divider-dark.svg" width="100%" />
-</picture>
-
 ### Bunlara bakabilirsin, özenle yaptım
 
 <div align="center">

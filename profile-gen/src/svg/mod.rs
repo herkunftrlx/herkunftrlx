@@ -2,7 +2,6 @@ pub mod bento;
 pub mod hero;
 pub mod misc;
 pub mod socials;
-pub mod telemetry;
 
 pub const FONT_MONO: &str = "'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
 pub const FONT_SANS: &str =

@@ -86,6 +86,7 @@ pub struct Palette {
     pub accent_frost: &'static str,
     pub accent_ai: &'static str,
     pub status_ok: &'static str,
+    #[allow(dead_code)]
     pub status_danger: &'static str,
     pub snow_color: &'static str,
     pub keycap_bg: &'static str,
