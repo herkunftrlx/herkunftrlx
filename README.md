@@ -51,6 +51,17 @@
 
 </details>
 
+<details>
+<summary><b>Diğer 1 Python aracım</b> — <i>guardrail-evaluator</i></summary>
+
+<br />
+
+| Araç | Ne yapar? | Teknoloji |
+| :--- | :--- | :--- |
+| [guardrail-evaluator](https://github.com/herkunftrlx/guardrail-evaluator) | Kapalı döngü 3-ajanlı (Red-Team, Target, Judge) otonom LLM güvenlik duvarı test arenası | `Python` `Pydantic` `httpx` |
+
+</details>
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="assets/divider-light.svg" />
