@@ -13,7 +13,7 @@
 ### Hakkımda
 
 - **Birincil dilim:** **Türkçe** ve **Rust** *(sıfır maliyetli soyutlamalar, derleme zamanı bellek güvenliği)*
-- **Odak alanlarım:** Makine Öğrenimi / Derin Öğrenme (`PyTorch`), LLM Güvenliği (`guardrail-rs`, `guardrail-evaluator`, `guardrail-ml`), Sistem Telemetrisi ve düşük gecikmeli `Win32` / `TUI` araçlar
+- **Odak alanlarım:** Makine Öğrenimi / Derin Öğrenme (`PyTorch`), LLM Güvenliği (`guardrail-rs`, `guardrail-evaluator`, `guardrail-ml`), GPU VRAM Telemetrisi (`rs-vram-radar`), Çok Dilli Tokenizer / Yerel RAG (`rs-bpe-lab`, `rs-local-rag`) ve düşük gecikmeli `Win32` / `TUI` araçlar
 - **Hedefim:** C++ saçmalığını hem kendi hayatımdan hem de insanların hayatından uzak tutmak
 
 > *AI Engineer & Rust Systems Programmer — building bloat-free, portable pure-Rust tools for Windows.*
@@ -52,7 +52,7 @@
 </details>
 
 <details>
-<summary><b>AI &amp; ML araçlarım</b> — <i>guardrail-evaluator, guardrail-ml</i></summary>
+<summary><b>AI &amp; ML araçlarım</b> — <i>guardrail-evaluator, guardrail-ml, rs-vram-radar, rs-bpe-lab, rs-local-rag</i></summary>
 
 <br />
 
@@ -60,6 +60,9 @@
 | :--- | :--- | :--- |
 | [guardrail-evaluator](https://github.com/herkunftrlx/guardrail-evaluator) | Kapalı döngü 3-ajanlı (Red-Team, Target, Judge) otonom LLM güvenlik duvarı test arenası | `Python` `Pydantic` `httpx` |
 | [guardrail-ml](https://github.com/herkunftrlx/guardrail-ml) | PyTorch ile eğitilip sıfır bağımlılıklı saf Rust ile çalışan çok dilli enjeksiyon sınıflandırıcısı | `PyTorch` `Rust` `MLP` |
+| [rs-vram-radar](https://github.com/herkunftrlx/rs-vram-radar) | Windows WDDM süreç bazlı RTX VRAM telemetrisi, OOM erken uyarısı ve zombi süreç TUI/CLI | `Rust` `NVML` `Ratatui` |
+| [rs-bpe-lab](https://github.com/herkunftrlx/rs-bpe-lab) | Sıfır bağımlılıklı saf Rust BPE eğitici, `TR/RU/EN` fertility analizi ve PyTorch eşlik lab'ı | `Rust` `PyTorch` `BPE` |
+| [rs-local-rag](https://github.com/herkunftrlx/rs-local-rag) | Docker'sız, sıfır bağımlılıklı yerel hibrit kod/not arama (BM25 + vektör + RRF) motoru | `Rust` `BM25` `RAG` |
 
 </details>
 
