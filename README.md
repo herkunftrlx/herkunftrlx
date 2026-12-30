@@ -13,7 +13,7 @@
 ### Hakkımda
 
 - **Birincil dilim:** **Türkçe** ve **Rust** *(sıfır maliyetli soyutlamalar, derleme zamanı bellek güvenliği)*
-- **Odak alanlarım:** Makine Öğrenimi / Derin Öğrenme (`PyTorch`), LLM Güvenliği (`guardrail-rs`), Sistem Telemetrisi ve düşük gecikmeli `Win32` / `TUI` araçlar
+- **Odak alanlarım:** Makine Öğrenimi / Derin Öğrenme (`PyTorch`), LLM Güvenliği (`guardrail-rs`, `guardrail-evaluator`, `guardrail-ml`), Sistem Telemetrisi ve düşük gecikmeli `Win32` / `TUI` araçlar
 - **Hedefim:** C++ saçmalığını hem kendi hayatımdan hem de insanların hayatından uzak tutmak
 
 > *AI Engineer & Rust Systems Programmer — building bloat-free, portable pure-Rust tools for Windows.*
@@ -52,13 +52,14 @@
 </details>
 
 <details>
-<summary><b>Diğer 1 Python aracım</b> — <i>guardrail-evaluator</i></summary>
+<summary><b>AI &amp; ML araçlarım</b> — <i>guardrail-evaluator, guardrail-ml</i></summary>
 
 <br />
 
 | Araç | Ne yapar? | Teknoloji |
 | :--- | :--- | :--- |
 | [guardrail-evaluator](https://github.com/herkunftrlx/guardrail-evaluator) | Kapalı döngü 3-ajanlı (Red-Team, Target, Judge) otonom LLM güvenlik duvarı test arenası | `Python` `Pydantic` `httpx` |
+| [guardrail-ml](https://github.com/herkunftrlx/guardrail-ml) | PyTorch ile eğitilip sıfır bağımlılıklı saf Rust ile çalışan çok dilli enjeksiyon sınıflandırıcısı | `PyTorch` `Rust` `MLP` |
 
 </details>
 
