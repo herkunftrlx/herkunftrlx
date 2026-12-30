@@ -16,7 +16,7 @@
 - **Odak alanlarım:** Makine Öğrenimi / Derin Öğrenme (`PyTorch`), LLM Güvenliği (`guardrail-rs`), Sistem Telemetrisi ve düşük gecikmeli `Win32` / `TUI` araçlar
 - **Hedefim:** C++ saçmalığını hem kendi hayatımdan hem de insanların hayatından uzak tutmak
 
-> *AI Engineer & Rust Systems Programmer (Istanbul) — building bloat-free, portable pure-Rust tools for Windows & local LLM security.*
+> *AI Engineer & Rust Systems Programmer — building bloat-free, portable pure-Rust tools for Windows.*
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg" />
