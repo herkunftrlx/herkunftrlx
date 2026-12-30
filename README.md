@@ -13,8 +13,10 @@
 ### Hakkımda
 
 - **Birincil dilim:** **Türkçe** ve **Rust** *(sıfır maliyetli soyutlamalar, derleme zamanı bellek güvenliği)*
-- **Odak alanlarım:** Makine Öğrenimi / Derin Öğrenme (`PyTorch`), Sistem Telemetrisi ve düşük gecikmeli `Win32` / `TUI` araçlar
+- **Odak alanlarım:** Makine Öğrenimi / Derin Öğrenme (`PyTorch`), LLM Güvenliği (`guardrail-rs`), Sistem Telemetrisi ve düşük gecikmeli `Win32` / `TUI` araçlar
 - **Hedefim:** C++ saçmalığını hem kendi hayatımdan hem de insanların hayatından uzak tutmak
+
+> *AI Engineer & Rust Systems Programmer (Istanbul) — building bloat-free, portable pure-Rust tools for Windows & local LLM security.*
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg" />

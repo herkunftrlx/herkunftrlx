@@ -10,10 +10,14 @@ pub fn render_hero(stats: &ProfileStats, now: &IstanbulTime, theme: ThemeMode) -
     let season = now.season();
     let season_label = season.label_en();
     let clock_label = xml_escape(&format!("{} • {}", now.format_clock(), season_label));
-    let stats_line = xml_escape(&format!(
-        "REPOS: {}  •  STARS: {}",
-        stats.public_repos, stats.total_stars
-    ));
+    let stats_line = xml_escape(&if stats.total_stars > 0 {
+        format!(
+            "REPOS: {}  •  STARS: {}",
+            stats.public_repos, stats.total_stars
+        )
+    } else {
+        format!("REPOS: {}  •  EDITION: 2024", stats.public_repos)
+    });
     let title_text = xml_escape("Deniz Ilgaz — AI Mühendisi & Sistem Programcısı (Rust)");
 
     let (cursor_fill, prog_start, name_stops, rs_prefix_fill, combo_stroke, dot_fill, dot_stroke, dot_stroke_w, manifesto_outline) =
@@ -252,7 +256,7 @@ pub fn render_hero(stats: &ProfileStats, now: &IstanbulTime, theme: ThemeMode) -
     <text x="28" y="91" class="mono" font-size="10.2" fill="{text_muted}">Compiling herkunftrlx v20.0.0</text>
     <rect x="234" y="85" width="106" height="5" rx="2.5" fill="{track_bg}"/>
     <rect x="234" y="85" width="106" height="5" rx="2.5" fill="url(#prog-grad)" class="build-bar"/>
-    <text x="350" y="91" class="mono" font-size="10.2" fill="{blue_text}" font-weight="600">[OK] 0 unsafe • 0 C++</text>
+    <text x="350" y="91" class="mono" font-size="10.2" fill="{blue_text}" font-weight="600">[OK] Zero GC • 0 C++</text>
 
     <!-- Hero Title & Handle Pill -->
     <text x="28" y="140" class="sans" font-size="38" font-weight="800" fill="url(#name-grad)" letter-spacing="-0.8">Deniz Ilgaz</text>
@@ -347,8 +351,8 @@ pub fn render_hero(stats: &ProfileStats, now: &IstanbulTime, theme: ThemeMode) -
     <line x1="0" y1="320" x2="900" y2="320" stroke="{border}" stroke-width="1"/>
     <circle cx="28" cy="340" r="4.5" fill="{dot_fill}" stroke="{dot_stroke}" stroke-width="{dot_stroke_w}" class="live-dot"/>
     <text x="41" y="344" class="mono" font-size="10.2" font-weight="600" fill="{text_primary}">ONLINE • İSTANBUL</text>
-    <text x="206" y="344" class="mono" font-size="10.2" fill="{text_secondary}">OS: Win11 26H2 (26300.9974)</text>
-    <text x="458" y="344" class="mono" font-size="10.2" fill="{text_secondary}">{stats_line}</text>
+    <text x="206" y="344" class="mono" font-size="10.2" fill="{text_secondary}">OS: Windows 11 x64</text>
+    <text x="418" y="344" class="mono" font-size="10.2" fill="{text_secondary}">{stats_line}</text>
     <rect x="744" y="329" width="134" height="22" rx="11" fill="{surface_alt}" stroke="{border_accent}" stroke-width="1"/>
     <text x="811" y="344" class="mono" font-size="9.6" font-weight="700" text-anchor="middle" fill="{red_text}">ZERO-COST • RIIR</text>
   </g>

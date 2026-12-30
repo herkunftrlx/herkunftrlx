@@ -71,13 +71,13 @@ impl ProfileStats {
 
         Self {
             username: username.to_string(),
-            public_repos: 5,
+            public_repos: 12,
             followers: 4,
             total_stars: 0,
             repo_stars,
             languages: vec![LanguageShare {
                 name: "Rust".to_string(),
-                count: 4,
+                count: 12,
                 percent: 100.0,
                 color: "#f97316",
             }],

@@ -249,4 +249,43 @@ mod tests {
             }
         }
     }
+
+    #[test]
+    fn hero_and_bento_hide_zero_stars_and_show_nonzero_stars() {
+        let now = IstanbulTime::from_unix_secs(1_798_029_000);
+        let zero_stats = ProfileStats::fallback("herkunftrlx");
+
+        let hero_zero = render_hero(&zero_stats, &now, ThemeMode::Dark);
+        assert!(hero_zero.contains("EDITION: 2024"));
+        assert!(!hero_zero.contains("STARS: 0"));
+
+        let card_zero = render_project_card(&PROJECTS[0], &zero_stats, ThemeMode::Dark);
+        assert!(card_zero.contains("Rust  •  MIT"));
+        assert!(!card_zero.contains(">0</text>"));
+
+        let mut starred = ProfileStats::fallback("herkunftrlx");
+        starred.total_stars = 7;
+        starred.repo_stars.insert("guardrail-rs".to_string(), 4);
+
+        let hero_starred = render_hero(&starred, &now, ThemeMode::Dark);
+        assert!(hero_starred.contains("STARS: 7"));
+
+        let card_starred = render_project_card(&PROJECTS[0], &starred, ThemeMode::Dark);
+        assert!(card_starred.contains(">4</text>"));
+        assert!(!card_starred.contains("Rust  •  MIT"));
+    }
+
+    #[test]
+    fn hero_omits_exact_os_build_and_misleading_unsafe_claim() {
+        let stats = ProfileStats::fallback("herkunftrlx");
+        let now = IstanbulTime::from_unix_secs(1_798_029_000);
+
+        for theme in ThemeMode::ALL {
+            let hero = render_hero(&stats, &now, theme);
+            assert!(hero.contains("[OK] Zero GC • 0 C++"));
+            assert!(hero.contains("OS: Windows 11 x64"));
+            assert!(!hero.contains("0 unsafe"));
+            assert!(!hero.contains("26300.9974"));
+        }
+    }
 }

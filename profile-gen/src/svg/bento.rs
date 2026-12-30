@@ -104,6 +104,25 @@ pub fn render_project_card(card: &ProjectCard, stats: &ProfileStats, theme: Them
     }
 
     let (widget_css, widget_svg) = build_mini_widget(card.kind, theme);
+    let footer_meta = if stars > 0 {
+        format!(
+            r#"<path d="M27 148 L28.9 152.1 L33.4 152.5 L30 155.4 L31.1 159.8 L27 157.4 L22.9 159.8 L24 155.4 L20.6 152.5 L25.1 152.1 Z" fill="{blue_text}"/>
+  <text x="39" y="158" class="mono" font-size="10.2" font-weight="700" fill="{text_primary}">{stars}</text>
+  <circle cx="72" cy="154.5" r="3.6" fill="{flag_red}"/>
+  <text x="81" y="158" class="mono" font-size="10.2" fill="{text_secondary}">Rust</text>"#,
+            blue_text = p.blue_text,
+            text_primary = p.text_primary,
+            flag_red = p.flag_red,
+            text_secondary = p.text_secondary,
+        )
+    } else {
+        format!(
+            r#"<circle cx="27" cy="154.5" r="3.6" fill="{flag_red}"/>
+  <text x="36" y="158" class="mono" font-size="10.2" fill="{text_secondary}">Rust  •  MIT</text>"#,
+            flag_red = p.flag_red,
+            text_secondary = p.text_secondary,
+        )
+    };
 
     format!(
         r##"<svg xmlns="http://www.w3.org/2000/svg" width="436" height="172" viewBox="0 0 436 172" role="img" aria-label="{aria}">
@@ -144,10 +163,7 @@ pub fn render_project_card(card: &ProjectCard, stats: &ProfileStats, theme: Them
 
   <!-- Footer -->
   <line x1="22" y1="138" x2="414" y2="138" stroke="{border}" stroke-width="0.8" opacity="0.7"/>
-  <path d="M27 148 L28.9 152.1 L33.4 152.5 L30 155.4 L31.1 159.8 L27 157.4 L22.9 159.8 L24 155.4 L20.6 152.5 L25.1 152.1 Z" fill="{blue_text}"/>
-  <text x="39" y="158" class="mono" font-size="10.2" font-weight="700" fill="{text_primary}">{stars}</text>
-  <circle cx="72" cy="154.5" r="3.6" fill="{flag_red}"/>
-  <text x="81" y="158" class="mono" font-size="10.2" fill="{text_secondary}">Rust</text>
+  {footer_meta}
   <text x="414" y="158" class="mono" font-size="10" text-anchor="end" fill="{text_muted}">{footer_link}</text>
 </svg>
 "##,
@@ -161,7 +177,6 @@ pub fn render_project_card(card: &ProjectCard, stats: &ProfileStats, theme: Them
         flag_white = p.flag_white,
         flag_blue = p.flag_blue,
         flag_red = p.flag_red,
-        blue_text = p.blue_text,
         mono = FONT_MONO,
         sans = FONT_SANS,
     )
